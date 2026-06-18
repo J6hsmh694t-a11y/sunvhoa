@@ -1,0 +1,47 @@
+schema:
+  name: hz
+  schema_id: hz
+  version: "1"
+
+engine:
+  processors:
+    - key_binder
+    - speller
+    - selector
+    - navigator
+    - express_editor
+
+  segmentors:
+    - abc_segmentor
+    - fallback_segmentor
+
+  translators:
+    - table_translator
+    - script_translator
+
+  filters:
+    - uniquifier
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  algebra:
+    - abbrev/(.).*/$1/
+
+translator:
+  enable_encoder: true
+  encode_commit_history: true
+  enable_completion: true
+  sentence_over_completion: true
+  enable_sentence: true
+  enable_user_dict: true
+  dictionary: hz
+  db_class: tabledb
+  contextual_suggestions: true
+
+grammar:
+  language: zh-hant-t-essay-bgw
+
+key_binder:
+  bindings:
+    - { when: has_menu, accept: Up, send: Page_Up }
+    - { when: has_menu, accept: Down, send: Page_Down }
